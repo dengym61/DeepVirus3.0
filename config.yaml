@@ -1,0 +1,31 @@
+# DeepVirus 3.0 Configuration
+random_seed: 42
+cv_folds: 5
+
+qc:
+  max_func_var: 0.20
+  min_n_obs: 4
+  use_ivw: true
+
+encoder:
+  d_cutoff: 10.0
+  sigma_dist: 5.0
+  target_chain: "A"
+
+stage1_latent:
+  gamma_prior: 0.35
+  ridge_alpha: 1.5
+
+stage2_global_epistasis:
+  method: "trf"
+  max_nfev: 5000
+
+stage3_residual_hgbr:
+  max_iter: 120
+  max_depth: 4
+  learning_rate: 0.05
+  l2_regularization: 2.0
+
+epistasis:
+  n_bootstrap: 15
+  selection_freq_threshold: 0.80
